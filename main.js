@@ -40,7 +40,7 @@
   const closePlayer = () => { dlg.close(); };
   dlg.addEventListener("close", () => (frame.innerHTML = ""));
   const closeBtn = document.createElement("button");
-  closeBtn.className = "player-close"; closeBtn.setAttribute("aria-label", "Fechar"); closeBtn.textContent = "✕";
+  closeBtn.className = "player-close"; closeBtn.setAttribute("aria-label", "Close"); closeBtn.textContent = "✕";
   closeBtn.onclick = closePlayer;
   dlg.addEventListener("click", e => { if (e.target === dlg) closePlayer(); });
 
@@ -62,7 +62,7 @@
     const tags = (w.tags || []).map(t => `<span>${esc(t)}</span>`).join("");
     const btn = document.createElement("button");
     btn.className = "card" + (autoplay ? " playing" : "");
-    btn.setAttribute("aria-label", `Assistir: ${w.titulo || "vídeo"}`);
+    btn.setAttribute("aria-label", `Watch: ${w.titulo || "video"}`);
     btn.innerHTML = `${media}<span class="play-dot">${PLAY}</span>
       ${w.duracao ? `<span class="badge">${esc(w.duracao)}</span>` : ""}
       <span class="card-info"><h3>${esc(w.titulo)}</h3>
@@ -89,87 +89,29 @@
   const feat = $("#reel-feature");
   const sr = P.showreel || {};
   const destaque = (sr.youtube || sr.mp4)
-    ? { titulo: "Showreel " + new Date().getFullYear(), cliente: "Robherty Vinicios", youtube: sr.youtube, mp4: sr.mp4, formato: "horizontal" }
+    ? { titulo: "Showreel " + new Date().getFullYear(), cliente: "Ronas", youtube: sr.youtube, mp4: sr.mp4, formato: "horizontal" }
     : P.trabalhos.find(w => w.destaque);
   if (destaque) feat.appendChild(workCard(destaque, { autoplay: !reduceMotion }));
-  else feat.innerHTML = `<div class="slot"><span class="mono">SHOWREEL · ${new Date().getFullYear()}</span><span class="slot-play">${PLAY}</span><strong>Showreel<br>em breve</strong></div>`;
+  else feat.innerHTML = `<div class="slot"><span class="mono">SHOWREEL · ${new Date().getFullYear()}</span><span class="slot-play">${PLAY}</span><strong>Showreel<br>Coming soon</strong></div>`;
 
-  const resto = P.trabalhos.filter(w => w !== destaque);
-  const vert = resto.filter(w => w.formato === "vertical");
-  const hori = resto.filter(w => w.formato !== "vertical");
-  const tv = $("#track-vertical"), th = $("#track-horizontal");
-  vert.forEach(w => tv.appendChild(workCard(w)));
-  hori.forEach(w => th.appendChild(workCard(w)));
-  if (!vert.length) for (let i = 0; i < 5; i++) tv.appendChild(slot("Em breve", i + 1));
-  if (!hori.length) for (let i = 0; i < 2; i++) th.appendChild(slot("Em breve", i + 1));
+  const shorts = P.trabalhos.filter(w => w !== destaque && w.formato === "vertical").slice(0, 3);
+  const tv = $("#track-vertical");
+  shorts.forEach(w => tv.appendChild(workCard(w)));
+  if (!shorts.length) for (let i = 0; i < 3; i++) tv.appendChild(slot("Coming soon", i + 1));
 
-  /* ---------- canal ---------- */
-  const grid = $("#channel-grid");
-  P.canal.forEach(v => {
-    const b = document.createElement("button");
-    b.className = "yt reveal";
-    b.innerHTML = `<span class="thumb"><img src="${localThumb(v.id)}" onerror="this.src='${ytThumb(v.id)}'" alt="" loading="lazy"><span class="badge">${esc(v.duracao)}</span></span><h3>${esc(v.titulo)}</h3>`;
-    b.onclick = () => openPlayer({ youtube: v.id, titulo: v.titulo, formato: "horizontal" });
-    grid.appendChild(b);
-  });
 
-  /* ---------- contato ---------- */
+  /* ---------- contact links ---------- */
   const c = P.contato, cta = $("#contact-cta");
   const ico = {
     ig: '<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>',
-    yt: '<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
-    wa: '<svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg>',
+    discord: '<svg viewBox="0 0 24 24"><path d="M19.7 5.2A18.4 18.4 0 0 0 15.2 3.8l-.6 1.2a16.8 16.8 0 0 0-5.2 0l-.6-1.2a18.4 18.4 0 0 0-4.5 1.4C1.5 9.4.7 13.5 1.1 17.6a18.2 18.2 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.1 13.1 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.2 18.2 0 0 0 5.5-2.8c.5-4.8-.8-8.8-3.2-12.4ZM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>',
     mail: '<svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.4l8 5.2 8-5.2V7H4zm16 2.8-8 5.2-8-5.2V17h16V9.8z"/></svg>'
   };
   const add = (href, label, icon, cls) => cta.insertAdjacentHTML("beforeend",
     `<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${icon}${esc(label)}</a>`);
-  let primary = true;
-  const cls = () => (primary ? ((primary = false), "btn-blue") : "btn-ghost");
-  if (c.whatsapp) add(`https://wa.me/${c.whatsapp}?text=${encodeURIComponent("Oi Vini! Vi seu portfólio e quero falar sobre uma edição.")}`, "WhatsApp", ico.wa, cls());
-  if (c.email) add(`mailto:${c.email}`, c.email, ico.mail, cls());
-  if (c.instagram) add(c.instagram, c.instagramUser || "Instagram", ico.ig, cls());
-  if (c.youtube) add(c.youtube, c.youtubeUser || "YouTube", ico.yt, cls());
-
-  /* ---------- monitor do hero ---------- */
-  const screen = $("#monitor-screen");
-  const tc = $("#timecode"), fill = $("#scrub-fill"), ph = $("#playhead");
-  const label = $("#monitor-label");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const pool = [
-    ...P.trabalhos.filter(w => w.formato !== "vertical" && (w.capa || w.youtube)).map(w => ({ src: w.capa || ytThumb(w.youtube), w })),
-    ...P.canal.map(v => ({ src: localThumb(v.id), w: { youtube: v.id, titulo: v.titulo, formato: "horizontal" } }))
-  ];
-  let current = sr.youtube || sr.mp4 ? { youtube: sr.youtube, mp4: sr.mp4, titulo: "Showreel", formato: "horizontal" } : pool[0]?.w;
-
-  if (sr.mp4) {
-    screen.insertAdjacentHTML("afterbegin", `<video src="${esc(sr.mp4)}" muted loop autoplay playsinline></video>`);
-    if (label) label.textContent = "SHOWREEL";
-  } else {
-    const imgs = pool.map((p, i) => {
-      const im = new Image(); im.className = "slide" + (i === 0 ? " on" : ""); im.alt = ""; im.src = p.src;
-      screen.insertBefore(im, screen.firstChild); return im;
-    });
-    let idx = 0;
-    if (!reduce && imgs.length > 1) setInterval(() => {
-      imgs[idx].classList.remove("on");
-      idx = (idx + 1) % imgs.length;
-      imgs[idx].classList.add("on");
-      if (!(sr.youtube)) current = pool[idx].w;
-    }, 3200);
-  }
-  $("#monitor-play").onclick = () => current && openPlayer(current);
-
-  const FPS = 30, LOOP = 3200 * Math.max(pool.length, 1);
-  const t0 = performance.now();
-  const pad = n => String(n).padStart(2, "0");
-  (function tick(now) {
-    const ms = now - t0;
-    const f = Math.floor(ms / (1000 / FPS));
-    if (tc) tc.textContent = `${pad(Math.floor(f / (FPS * 3600)))}:${pad(Math.floor(f / (FPS * 60)) % 60)}:${pad(Math.floor(f / FPS) % 60)}:${pad(f % FPS)}`;
-    const p = ((ms % LOOP) / LOOP) * 100;
-    fill.style.width = p + "%"; ph.style.left = p + "%";
-    if (!reduce) requestAnimationFrame(tick);
-  })(t0);
+  if (c.email) add(`mailto:${c.email}`, c.email, ico.mail, "btn-blue");
+  if (c.instagram) add(c.instagram, c.instagramUser || "Instagram", ico.ig, "btn-ghost");
+  if (c.discord) add(c.discord, c.discordUser || "Discord", ico.discord, "btn-ghost");
 
   /* ---------- playhead da timeline segue o scroll ---------- */
   const tl = $("#timeline"), tlp = $("#tl-playhead");
