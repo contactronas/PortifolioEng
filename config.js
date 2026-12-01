@@ -1,6 +1,11 @@
+
 /* ==========================================================
    CONFIGURAÇÃO DO PORTFÓLIO — edite só este arquivo.
    ========================================================== */
+
+const DRIVE_THUMB = id =>
+  `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1600`;
+
 window.PORTFOLIO = {
   nome: "Ronas",
   apelido: "Ronas",
@@ -12,25 +17,76 @@ window.PORTFOLIO = {
     instagramUser: "@robherty_",
     discord: "https://discord.com/users/297897583433482242",
     discordUser: "@vinicios.",
-    email: "robhertyv@gmail.com" // email shown as a contact link
+    email: "robhertyv@gmail.com"
   },
 
-  /* Showreel principal (aparece no monitor do topo e no destaque).
-     Use o ID do YouTube OU um arquivo .mp4 local (ex.: "videos/showreel.mp4"). */
+  /* Showreel principal */
   showreel: { youtube: "", mp4: "" },
 
-  /* SELECTED WORK -------------------------------------------
-     formato: "vertical" (curtos) ou "horizontal" (longos)
-     drive:   ID do Google Drive (trecho entre /d/ e /view; arquivo como "Qualquer pessoa com o link")
-     video:   nome da capa/prévia em assets/previews/ (nome.jpg e nome.mp4)
-     youtube: "ID do vídeo"  (alternativa ao Drive)
-     destaque: true -> vira o vídeo grande do topo da seção
-  */
+  /* SELECTED WORK */
   trabalhos: [
-    { titulo: "Starting from Scratch Without Investing", cliente: "VSL", formato: "horizontal", destaque: true,
-      video: "vsl-do-zero", drive: "1-Sb7yTmk31ky74pKDWL0sMrBVNH9Folk", duracao: "21:57", tags: ["VSL", "Motion", "Typography"] },
-    { titulo: "Reel 01", formato: "vertical", video: "reel-01", drive: "1FqQZdqXlrr1ytEMwx0j0kyyiKehWBUNO", duracao: "2:24" },
-    { titulo: "Reel 02", formato: "vertical", video: "reel-02", drive: "1Zd-c_v8i63nQ1UWtHeHmAbdi6_hBmp7a", duracao: "0:39" },
-    { titulo: "Reel 03", formato: "vertical", video: "reel-03", drive: "1Land5JKChgEZlSon80d7xAHTaFZC1XOd", duracao: "1:28" }
+    {
+      titulo: "Video Longform",
+      cliente: "Ronas",
+      formato: "horizontal",
+      destaque: true,
+      drive: "1cJEJ-uiSBf8avfukbpllWbu3GdZQYqx2",
+      capa: DRIVE_THUMB("1cJEJ-uiSBf8avfukbpllWbu3GdZQYqx2")
+    },
+    {
+      titulo: "Video Short 01",
+      cliente: "Ronas",
+      formato: "vertical",
+      drive: "13sDpzoqZbuBRejVczxUuVqYkALVocTnx",
+      capa: DRIVE_THUMB("13sDpzoqZbuBRejVczxUuVqYkALVocTnx")
+    },
+    {
+      titulo: "Video Short 02",
+      cliente: "Ronas",
+      formato: "vertical",
+      drive: "1BdoEYiawE9H4_wYcwOMTD-GzFDSUpBWj",
+      capa: DRIVE_THUMB("1BdoEYiawE9H4_wYcwOMTD-GzFDSUpBWj")
+    },
+    {
+      titulo: "Video Short 03",
+      cliente: "Ronas",
+      formato: "vertical",
+      drive: "1IICixYdn3gHeZv28i1RwRWWHSxTe9Dyy",
+      capa: DRIVE_THUMB("1IICixYdn3gHeZv28i1RwRWWHSxTe9Dyy")
+    }
   ]
 };
+
+/* Imagens de identidade visual */
+(() => {
+  const applyHostedImages = () => {
+    const favicon = document.querySelector('link[rel~="icon"]');
+
+    if (favicon) {
+      favicon.href =
+        "https://robherty-portfolio-bqn6nz0xg-robherty.vercel.app/assets/avatar.jpg";
+    }
+
+    const aboutImage = document.querySelector(".about-photo img");
+
+    if (aboutImage) {
+      aboutImage.src =
+        "https://robherty-portfolio-bqn6nz0xg-robherty.vercel.app/assets/robherty.webp";
+    }
+
+    const socialImage = document.querySelector('meta[property="og:image"]');
+
+    if (socialImage) {
+      socialImage.content =
+        "https://robherty-portfolio-bqn6nz0xg-robherty.vercel.app/assets/avatar.jpg";
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyHostedImages, {
+      once: true
+    });
+  } else {
+    applyHostedImages();
+  }
+})();
