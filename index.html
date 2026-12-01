@@ -1,109 +1,81 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Robherty Vinicios — Editor de Vídeo & Filmmaker</title>
-<meta name="description" content="Robherty Vinicios (Vini) — editor de vídeo há 4 anos. Edições dinâmicas para redes sociais, adaptadas ao estilo de cada conteúdo.">
-<meta property="og:title" content="Robherty Vinicios — Editor de Vídeo & Filmmaker">
-<meta property="og:description" content="Edições dinâmicas para redes sociais, adaptadas ao estilo de cada conteúdo.">
+<title>Ronas — Video Editor</title>
+<meta name="description" content="Ronas (Robherty Vinicios) — video editor with 4 years of experience. Dynamic video editing for social media, tailored to every creator’s style.">
+<meta property="og:title" content="Ronas — Video Editor">
+<meta property="og:description" content="Dynamic video editing for social media, tailored to every creator’s style.">
 <meta property="og:image" content="assets/avatar.jpg">
 <meta name="theme-color" content="#06080d">
 <link rel="icon" href="assets/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#topo" aria-label="Início">
-    <span class="brand-mark">RV</span>
-    <span class="brand-name">Robherty Vinicios</span>
+  <a class="brand" href="#top" aria-label="Home">
+    <span class="brand-mark">R</span>
+    <span class="brand-name">Ronas</span>
   </a>
-  <nav class="nav-links" aria-label="Seções">
-    <a href="#trabalhos">Trabalhos</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#processo">Processo</a>
-    <a href="#canal">Canal</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#trabalhos">Work</a>
+    <a href="#sobre">About</a>
+    <a href="#processo">Process</a>
   </nav>
-  <a class="btn btn-sm btn-blue" href="#contato">Vamos conversar</a>
+  <a class="btn btn-sm btn-blue" href="#contato">Let’s talk</a>
 </header>
 
-<main id="topo">
+<main id="top">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero hero-centered">
     <div class="hero-copy">
       <h1 class="display">
-        <span class="line">Edição que</span>
-        <span class="line">prende até o</span>
-        <span class="line">último <em>frame.</em></span>
+        <span class="line">Editing that keeps you</span>
+        <span class="line">watching until the last <em>frame.</em></span>
       </h1>
-      <p class="lead">Sou o Robherty, o Vini. Há <b data-anos>4</b> anos transformo material bruto em vídeos dinâmicos para redes sociais, sempre no ritmo e no estilo de cada conteúdo.</p>
+      <p class="lead">Video editing built around rhythm, storytelling, and audience retention.</p>
       <div class="hero-cta">
-        <a class="btn btn-blue" href="#trabalhos">Ver trabalhos <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#contato">Orçamento</a>
+        <a class="btn btn-blue" href="#trabalhos">View my work <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#contato">Start a project</a>
       </div>
     </div>
-
-    <figure class="monitor" aria-label="Prévia de trabalhos">
-      <div class="monitor-screen" id="monitor-screen">
-        <div class="safe" aria-hidden="true"></div>
-        <button class="monitor-play" id="monitor-play" aria-label="Assistir">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-      </div>
-      <div class="scrub" aria-hidden="true">
-        <div class="scrub-track"><i class="scrub-fill" id="scrub-fill"></i><i class="playhead" id="playhead"></i></div>
-        <div class="scrub-ticks"></div>
-      </div>
-    </figure>
   </section>
-
-  <!-- FAIXA -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-inner">
-      <span>Reels</span><i>✦</i><span>TikTok</span><i>✦</i><span>Shorts</span><i>✦</i><span>YouTube</span><i>✦</i><span>Edição dinâmica</span><i>✦</i><span>Filmmaking</span><i>✦</i>
-      <span>Reels</span><i>✦</i><span>TikTok</span><i>✦</i><span>Shorts</span><i>✦</i><span>YouTube</span><i>✦</i><span>Edição dinâmica</span><i>✦</i><span>Filmmaking</span><i>✦</i>
-    </div>
-  </div>
 
   <!-- TRABALHOS -->
   <section class="section" id="trabalhos">
     <div class="section-head reveal">
-      <h2 class="display h2">Trabalhos</h2>
-      <p class="section-sub">Uma seleção das edições que melhor mostram ritmo, cortes e acabamento. Clique para assistir.</p>
+      <h2 class="display h2">Selected Work</h2>
+      <p class="section-sub">creating content with a unique identity</p>
     </div>
 
     <div class="reel-feature reveal" id="reel-feature"></div>
 
     <div class="track reveal">
-      <div class="track-label mono"><b>V1</b> Curtos</div>
+      <div class="track-label mono">Short-form</div>
       <div class="track-row vertical" id="track-vertical"></div>
-    </div>
-
-    <div class="track reveal">
-      <div class="track-label mono"><b>V2</b> Longos</div>
-      <div class="track-row horizontal" id="track-horizontal"></div>
     </div>
   </section>
 
   <!-- SOBRE -->
   <section class="section about" id="sobre">
     <div class="about-photo reveal">
-      <img src="assets/avatar.jpg" alt="Robherty Vinicios" loading="lazy">
+      <img src="assets/avatar.jpg" alt="Ronas" loading="lazy">
     </div>
     <div class="about-copy reveal">
-      <h2 class="display h2">Cada conteúdo tem um ritmo. Meu trabalho é <em>encontrar o dele.</em></h2>
-      <p>Edito vídeo há <b data-anos>4</b> anos com foco em redes sociais. Não existe uma fórmula única: um vlog pede leveza, um conteúdo educativo pede clareza, um anúncio pede impacto. Eu adapto cortes, legendas, sons e efeitos ao estilo de quem está do outro lado da câmera — pra que o vídeo pareça seu, só que melhor.</p>
-      <p>Além de editar, também capto como filmmaker e compartilho o que aprendo no meu canal, <a class="link" href="https://www.youtube.com/@ViniMKR" target="_blank" rel="noopener">@ViniMKR</a>.</p>
+      <h2 class="display h2">Every piece of content has a rhythm. My job is to <em>find it.</em></h2>
+      <p>I’m Robherty Vinicios, but you can call me Ronas. I’ve been editing videos for <b data-anos>4</b> years, focusing on social media. There’s no one-size-fits-all formula: a vlog calls for a natural feel, educational content needs clarity, and an ad needs impact.<br>I adapt cuts, captions, sound, and effects to the person in front of the camera so the video feels like yours, only better.</p>
+      <p>I also share practical editing tips and workflow breakdowns on my channel, <a class="link" href="https://www.youtube.com/@ViniMKR" target="_blank" rel="noopener">@ViniMKR</a>.</p>
       <dl class="facts mono">
-        <div><dt>Idade</dt><dd><span data-idade>24</span> anos</dd></div>
-        <div><dt>Experiência</dt><dd><span data-anos>4</span> anos</dd></div>
-        <div><dt>Foco</dt><dd>Redes sociais</dd></div>
-        <div><dt>Estilo</dt><dd>Dinâmico, sob medida</dd></div>
+        <div><dt>Age</dt><dd><span data-idade>24</span></dd></div>
+        <div><dt>Experience</dt><dd><span data-anos>4</span> years</dd></div>
+        <div><dt>Focus</dt><dd>Social Media</dd></div>
+        <div><dt>Style</dt><dd>Dynamic, Tailored</dd></div>
       </dl>
     </div>
   </section>
@@ -111,69 +83,91 @@
   <!-- SERVIÇOS -->
   <section class="section services">
     <div class="section-head reveal">
-      <h2 class="display h2">O que eu entrego</h2>
+      <h2 class="display h2">What I Do</h2>
     </div>
     <ol class="service-list">
-      <li class="reveal"><span class="num mono">01</span><h3>Vídeos curtos</h3><p>Reels, TikTok e Shorts com gancho forte nos primeiros segundos, cortes rápidos e legendas dinâmicas.</p></li>
-      <li class="reveal"><span class="num mono">02</span><h3>Vídeos para YouTube</h3><p>Edição de vídeos longos com narrativa, ritmo e retenção — do primeiro corte à finalização.</p></li>
-      <li class="reveal"><span class="num mono">03</span><h3>Filmmaking</h3><p>Captação pensada para a edição: enquadramentos, takes e b-rolls que já nascem com propósito.</p></li>
-      <li class="reveal"><span class="num mono">04</span><h3>Estilo sob medida</h3><p>Uma linguagem de edição consistente para o seu canal ou marca, adaptada ao seu público.</p></li>
+      <li class="reveal"><span class="num mono">01</span><h3>Short-form Videos</h3><p>Reels, TikToks, and Shorts with strong hooks, fast-paced cuts, and dynamic captions.</p></li>
+      <li class="reveal"><span class="num mono">02</span><h3>YouTube Videos</h3><p>Long-form video editing built around storytelling, pacing, and audience retention — from the first cut to the final export.</p></li>
+      <li class="reveal"><span class="num mono">03</span><h3>Custom Editing Style</h3><p>A consistent editing language for your channel or brand, tailored to your audience.</p></li>
     </ol>
   </section>
 
   <!-- PROCESSO -->
   <section class="section" id="processo">
     <div class="section-head reveal">
-      <h2 class="display h2">Do bruto ao <em>publicado</em></h2>
+      <h2 class="display h2">From Raw Footage to <em>Published</em></h2>
     </div>
     <div class="timeline reveal" id="timeline">
       <div class="tl-ruler mono" aria-hidden="true"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
       <div class="tl-clips">
-        <div class="clip" style="--w:1.4"><span class="mono">01</span><h3>Briefing</h3><p>Entendo o seu conteúdo, público, referências e objetivo do vídeo.</p></div>
-        <div class="clip" style="--w:1.6"><span class="mono">02</span><h3>Decupagem</h3><p>Seleciono os melhores momentos e monto a estrutura da narrativa.</p></div>
-        <div class="clip clip-main" style="--w:2.4"><span class="mono">03</span><h3>Edição</h3><p>Cortes, ritmo, legendas, trilha, efeitos sonoros, motion e cor.</p></div>
-        <div class="clip" style="--w:1.6"><span class="mono">04</span><h3>Ajustes & entrega</h3><p>Revisões com você e exportação no formato certo para cada rede.</p></div>
+        <div class="clip" style="--w:1.4"><span class="mono">01</span><h3>Briefing</h3><p>I get to know your content, audience, references, and goals for the video.</p></div>
+        <div class="clip" style="--w:1.6"><span class="mono">02</span><h3>Footage Review</h3><p>I select the strongest moments and shape the structure of the story.</p></div>
+        <div class="clip clip-main" style="--w:2.4"><span class="mono">03</span><h3>Editing</h3><p>Cuts, pacing, captions, music, sound design, motion graphics, and color.</p></div>
+        <div class="clip" style="--w:1.6"><span class="mono">04</span><h3>Revisions & Delivery</h3><p>We review the edit together, then export it in the right format for each platform.</p></div>
       </div>
       <i class="tl-playhead" id="tl-playhead" aria-hidden="true"></i>
     </div>
   </section>
 
-  <!-- CANAL -->
-  <section class="section" id="canal">
-    <div class="section-head split reveal">
-      <div>
-        <h2 class="display h2">Também ensino edição</h2>
-      </div>
-      <a class="btn btn-ghost" href="https://www.youtube.com/@ViniMKR" target="_blank" rel="noopener">Ver canal @ViniMKR <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="channel-grid" id="channel-grid"></div>
-  </section>
 
-  <!-- CONTATO -->
+
+  <!-- CONTACT -->
   <section class="contact" id="contato">
     <div class="contact-copy">
-      <h2 class="display contact-title reveal">Bora dar <em>ritmo</em> ao seu conteúdo?</h2>
-      <p class="lead reveal">Me chama com a sua ideia, o tipo de vídeo e o prazo. Eu respondo rapidinho.</p>
+      <h2 class="display contact-title reveal">Let’s give your content <em>a rhythm.</em></h2>
+      <p class="lead reveal">Tell me a little about your project. I’ll get back to you as soon as possible.</p>
       <div class="contact-cta reveal" id="contact-cta"></div>
     </div>
-    <figure class="contact-photo reveal" aria-hidden="true">
-      <img src="assets/robherty.webp" alt="" width="765" height="1024" loading="lazy">
-    </figure>
+
+    <div class="contact-form-wrap reveal">
+      <div class="form-heading">
+        <span class="mono">PROJECT INQUIRY / 01</span>
+        <h3 class="display">Tell me about the project.</h3>
+        <p>Share the essentials and I’ll get back to you with the next steps.</p>
+      </div>
+      <!-- FORM SUBMIT: replace YOUR_EMAIL_HERE with the inbox that should receive inquiries. -->
+      <form class="project-form" id="project-form" action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST">
+        <input type="hidden" name="_subject" value="New portfolio project inquiry">
+        <input type="hidden" name="_template" value="table">
+        <div class="form-grid">
+          <label class="field"><span>Full name</span><input name="name" type="text" placeholder="Your name" autocomplete="name" required></label>
+          <label class="field"><span>Email address</span><input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label class="field"><span>WhatsApp number</span><input name="phone" type="tel" placeholder="+1 555 000 0000" autocomplete="tel"></label>
+          <label class="field"><span>Project type</span>
+            <select name="type" required>
+              <option value="" disabled selected>Select a service</option>
+              <option>Short-form videos</option><option>YouTube / Long-form</option><option>Ongoing editing</option><option>Other</option>
+            </select>
+          </label>
+          <label class="field"><span>Estimated budget</span>
+            <select name="budget">
+              <option value="" selected>Not sure yet</option><option>Under $100</option><option>$100–$300</option><option>$300–$700</option><option>$700+</option>
+            </select>
+          </label>
+          <label class="field"><span>Deadline</span><input name="deadline" type="text" placeholder="e.g. December 15"></label>
+        </div>
+        <label class="field"><span>Reference or social link <small>(optional)</small></span><input name="reference" type="url" placeholder="https://"></label>
+        <label class="field"><span>Tell me what you need</span><textarea name="details" rows="4" maxlength="1200" placeholder="Video format, quantity, references, goals, or anything else..." required></textarea><small class="field-hint">A few details help me understand your project.</small></label>
+        <button class="btn btn-blue form-submit" type="submit">Send project details <span aria-hidden="true">→</span></button>
+        <p class="form-note">Your project details will be sent directly to my inbox.</p>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </section>
 
 </main>
 
 <footer class="footer mono">
-  <span>© <span id="year">2026</span> Robherty Vinicios</span>
-  <span class="dim">Editor de vídeo / Filmmaker</span>
-  <a href="#topo">Voltar ao topo ↑</a>
+  <span>© <span id="year">2026</span> Ronas</span>
+  <span class="dim">Video Editor</span>
+  <a href="#top">Back to top ↑</a>
 </footer>
 
-<dialog class="player" id="player" aria-label="Player de vídeo">
+<dialog class="player" id="player" aria-label="Video player">
   <div class="player-frame" id="player-frame"></div>
 </dialog>
 
-<script src="config.js?v=6"></script>
-<script src="main.js?v=6"></script>
+<script src="config.js?v=8"></script>
+<script src="main.js?v=8"></script>
 </body>
 </html>
