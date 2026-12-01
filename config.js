@@ -71,7 +71,7 @@ window.PORTFOLIO = {
 
     if (aboutImage) {
       aboutImage.src =
-        "https://robherty-portfolio-bqn6nz0xg-robherty.vercel.app/assets/robherty.webp";
+        "https://drive.google.com/file/d/1FSiPVJVKiL1YKUY8geA4HhQSfNmERQsg/view";
     }
 
     const socialImage = document.querySelector('meta[property="og:image"]');
