@@ -71,14 +71,14 @@ window.PORTFOLIO = {
 
     if (aboutImage) {
       aboutImage.src =
-        "https://drive.google.com/file/d/1FSiPVJVKiL1YKUY8geA4HhQSfNmERQsg/view";
+        "https://raw.githubusercontent.com/contactronas/PortifolioEng/refs/heads/main/robherty.webp";
     }
 
     const socialImage = document.querySelector('meta[property="og:image"]');
 
     if (socialImage) {
       socialImage.content =
-        "https://robherty-portfolio-bqn6nz0xg-robherty.vercel.app/assets/avatar.jpg";
+        "https://raw.githubusercontent.com/contactronas/PortifolioEng/refs/heads/main/robherty.webp";
     }
   };
 
